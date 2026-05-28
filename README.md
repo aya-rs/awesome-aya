@@ -98,6 +98,9 @@ If you would like to have your project included in this list, please file a pull
 - [tamanoir](https://github.com/pythops/tamanoir) - A simple keylogger.
 - [xdp-loader](https://github.com/BRA1L0R/xdp-loader) - Configurable XDP loader in Rust. Supports jump table dispatching and resource pinning in predictable folder structures.
 - [profile-bee](https://github.com/zz85/profile-bee/) - CPU profiler with interactive TUI, DWARF unwinding support, and multiple output formats
+- [netwatch](https://github.com/matthart1983/netwatch) - A network diagnostics TUI that uses Aya to load a kprobe on `tcp_v4_connect` for per-process connection attribution.
+    - The eBPF program lives in [netwatch-sdk](https://crates.io/crates/netwatch-sdk) and writes per-(pid, comm, 5-tuple) connect events to a ring buffer.
+    - Falls back to `lsof`/`ss` polling when the kprobe can't load.
 
 ## Major Projects that Use Aya
 
