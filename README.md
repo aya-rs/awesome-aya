@@ -98,6 +98,10 @@ If you would like to have your project included in this list, please file a pull
 - [tamanoir](https://github.com/pythops/tamanoir) - A simple keylogger.
 - [xdp-loader](https://github.com/BRA1L0R/xdp-loader) - Configurable XDP loader in Rust. Supports jump table dispatching and resource pinning in predictable folder structures.
 - [profile-bee](https://github.com/zz85/profile-bee/) - CPU profiler with interactive TUI, DWARF unwinding support, and multiple output formats
+- [klp-watch](https://github.com/kazuru-chidumbwe/klp-watch) - Watches Linux kernel live patches: whether a patch finished applying, which tasks hold a transition up, and alerts when a patch stalls or fails to enable
+    - Aya is used to load the eBPF programs that read the arguments and return values of nine live patch functions.
+    - Events reach user space through a ring buffer; drops are counted and reported.
+    - When eBPF is not available, the agent falls back to polling sysfs.
 
 ## Major Projects that Use Aya
 
