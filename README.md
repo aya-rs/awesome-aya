@@ -35,19 +35,18 @@ If you would like to have your project included in this list, please file a pull
 ## Contents
 
 - [Reference Documentation](#reference-documentation)
-- [Article and Presentations](#articles-and-presentations)
+- [Articles and Presentations](#articles-and-presentations)
 - [Small Tools that Use Aya](#small-tools-that-use-aya)
 - [Major Projects that Use Aya](#major-projects-that-use-aya)
-- [Aya eBPF-Side Libraries](#aya-ebpf-side-libraries)
 - [Acknowledgements](#acknowledgements)
 
 ## Reference Documentation
 
 - [The official Aya Discord server](https://discord.gg/xHW2cb2N6G) - Community support and discussion
-- [The Aya Book](https://github.com/aya-rs/book) - The official Aya book, currently a work in progress
+- [The Aya Book](https://github.com/aya-rs/book) - The official Aya book
     - Compiled mdbook version is [available here](https://aya-rs.github.io/book/)
     - Some code examples are [available here](https://github.com/aya-rs/book/tree/main/examples)
-- [The official Aya docs on docs.rs](https://docs.rs/aya/0.10.5/aya/) - Up-to-date documentation on the Aya userspace library
+- [The official Aya docs on docs.rs](https://docs.rs/aya) - Up-to-date documentation on the Aya userspace library
 - [Aya templates for `cargo-generate`](https://github.com/aya-rs/aya-template) - An easy way to generate a new Aya project using [`cargo-generate`](https://github.com/cargo-generate/cargo-generate)
 
 ## Articles and Presentations
@@ -60,8 +59,6 @@ If you would like to have your project included in this list, please file a pull
 - [Aya: your tRusty eBPF companion](https://deepfence.io/aya-your-trusty-ebpf-companion/)
     - Shows examples how Aya makes it easier to write eBPF programs.
     - Explains how [Deepfence](https://deepfence.io/) uses Aya, especially XDP/TC packet filtering stack.
-- [UDP Load-Balancer Demo using Aya](https://github.com/shaneutt/ebpf-rust-udp-loadbalancer-demo)
-    - Provides a basic example of how to get started inspecting and modifying packets in XDP programs
 - [Getting started with eBPF with Aya](https://dev.to/littlejo/lets-introduce-ebpf-and-aya-40ji)
     - A beginner-friendly series of articles on writing eBPF programs with Aya from scratch
     - [Available labs](https://killercoda.com/littlejo/course/aya-prod)
@@ -77,16 +74,6 @@ If you would like to have your project included in this list, please file a pull
 
 ## Small Tools that Use Aya
 
-- [suidsnoop](https://github.com/willfindlay/suidsnoop) - Uses Aya and eBPF LSM programs to implement audit logging and policy enforcement for suid binaries
-    - Includes examples of:
-        - Writing LSM programs in aya-bpf
-        - Getting LSM program arguments in aya-bpf
-        - Enforcing custom security policy in aya-bpf
-        - Using `aya::AsyncPerfEventArray` to pass events to userspace
-- [mybee](https://github.com/elbaro/mybee) - An eBPF profiler for MySQL 8.0
-    - Aya is used to attach to mysqld uprobes.
-    - mybee does not have to understand mysql wire protocol and utilize what mysqld already provides.
-    - Uses less CPU than AF_PACKET or other eBPF-based tools that monitor TCP packets.
 - [cir](https://github.com/seanyoung/cir) - An tool for loading infrared remote control keymaps for Linux
     - Aya is used to load, query and remove eBPF infrared decoders
     - Compiles IRP Notation to eBPF using LLVM
@@ -95,8 +82,6 @@ If you would like to have your project included in this list, please file a pull
         - Aya loads object file
         - All done in-process, no external files are read/written, or any other dependencies
 - [oryx](https://github.com/pythops/oryx) - A TUI (Terminal User Interface) for sniffing network traffic.
-- [tamanoir](https://github.com/pythops/tamanoir) - A simple keylogger.
-- [xdp-loader](https://github.com/BRA1L0R/xdp-loader) - Configurable XDP loader in Rust. Supports jump table dispatching and resource pinning in predictable folder structures.
 - [profile-bee](https://github.com/zz85/profile-bee/) - CPU profiler with interactive TUI, DWARF unwinding support, and multiple output formats
 - [netwatch](https://github.com/matthart1983/netwatch) - A network diagnostics TUI that uses Aya to load a kprobe on `tcp_v4_connect` for per-process connection attribution.
     - The eBPF program lives in [netwatch-sdk](https://crates.io/crates/netwatch-sdk) and writes per-(pid, comm, 5-tuple) connect events to a ring buffer.
@@ -106,29 +91,17 @@ If you would like to have your project included in this list, please file a pull
 
 ## Major Projects that Use Aya
 
-- [lockc](https://github.com/rancher-sandbox/lockc) - An eBPF LSM-based MAC security audit system for container workloads
-    - Works with Docker and Kubernetes (with containerd CRI)
-    - Enforcing 3 pre-defined policy levels on containers
-- [blixt](https://github.com/kubernetes-sigs/blixt) - A [Kubernetes](https://kubernetes.io) [Gateway API](https://gateway-api.sigs.k8s.io) based Layer 4 Load-Balancer for ingress
-    - Aya is used for eBPF code AND userspace (also uses [Kube-RS](https://github.com/kube-rs/kube) for control-plane)
-    - TC is used on the Kubernetes nodes for load-balancer functionality
 - [kunai](https://github.com/kunai-project/kunai) - A threat hunting/detection security monitoring tool:
     - Utilizes a bunch of Aya-based eBPF probes to generate security-relevant events for various cyber threat hunting and detection tasks.
     - Can serve as a log source for incident response and forensic analysis.
     - With the right rules, it can function as a real-time behavioral detection system.
-- [bombini](https://github.com/anfedotoff/bombini) - An eBPF-based agent for security monitoring
+- [bombini](https://github.com/bombinisecurity/bombini) - An eBPF-based agent for security monitoring
     - Using Aya to implement detectors with various event types: process execution, network connections, file access, etc.
     - Provides specialized detectors for detecting malicious activity like [GTFObins](https://gtfobins.github.io/) execution
 - [luci-app-bandix](https://github.com/timsaya/luci-app-bandix) - A [OpenWrt](https://github.com/openwrt/openwrt) traffic monitoring application
     - Built on top of [bandix](https://github.com/timsaya/bandix) core backend, which uses Aya framework for eBPF program loading and management
     - Provides real-time network traffic monitoring
     - Supports LAN/WAN speed monitoring, device TCP/UDP connection monitoring, and DNS monitoring
-
-## Aya eBPF-Side Libraries
-
-- [aya-log](https://github.com/aya-rs/aya-log) - A logging library for eBPF programs written using aya-bpf
-    - This is a fully-reusable logging library for eBPF programs written in aya
-    - It provides a logging interface for eBPF programs that emulates Rust's standard log crate
 
 ## Acknowledgements
 
