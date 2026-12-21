@@ -101,6 +101,8 @@ If you would like to have your project included in this list, please file a pull
 - [netwatch](https://github.com/matthart1983/netwatch) - A network diagnostics TUI that uses Aya to load a kprobe on `tcp_v4_connect` for per-process connection attribution.
     - The eBPF program lives in [netwatch-sdk](https://crates.io/crates/netwatch-sdk) and writes per-(pid, comm, 5-tuple) connect events to a ring buffer.
     - Falls back to `lsof`/`ss` polling when the kprobe can't load.
+- [ayaFlow](https://github.com/DavidHavoc/ayaFlow) - A lightweight eBPF-based network traffic analyzer built with Aya.
+    - Runs as a Kubernetes DaemonSet, giving per-node packet visibility with built-in Prometheus metrics.
 
 ## Major Projects that Use Aya
 
